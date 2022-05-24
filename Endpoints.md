@@ -8,7 +8,7 @@
     - [option2] sql statement
       - e.g. SELECT product_id FROM instacart.order_products
   - _update_: learn the whole data from scratch if false, modify the model if true
-- **query(instance, type, target, filter, …)**
+- **estimate(instance, type, target, filter, …)**
   - instance: must match one of the instance names resulting from learn()
   - _type_: one of the supported aggregation (e.g. COUNT, AVG, SUM, …)
   - _target_: namespace(schema/table/columns) 
