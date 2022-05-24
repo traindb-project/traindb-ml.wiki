@@ -1,5 +1,5 @@
 Welcome to the traindb-ml wiki!
 
-[Architecture]
+[[Architecture]]
 
-[Execution Flows]
+[[Execution Flows|Flows]]
