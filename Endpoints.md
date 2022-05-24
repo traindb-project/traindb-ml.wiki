@@ -1,0 +1,18 @@
+- **train(model, instance, targets, is_update, …)**
+  - matches the TABLE MODEL statement of TrainDB
+  - _model_: assume that it matches one of the model names resulting from CREATE MODEL
+  - _instance_: name of the learned model
+  - _targets_: learning data
+    - [option1] (schema, table, column)
+      - e.g. (instacart, order_products, (product_id, add_to_cart_order))
+    - [option2] sql statement
+      - e.g. SELECT product_id FROM instacart.order_products
+  - _update_: learn the whole data from scratch if false, modify the model if true
+- **query(instance, type, target, filter, …)**
+  - instance: must match one of the instance names resulting from learn()
+  - _type_: one of the supported aggregation (e.g. COUNT, AVG, SUM, …)
+  - _target_: namespace(schema/table/columns) 
+  - _filter_: predicate
+
+- **ASSUMPTION:** names in model instances == names in schema/table/column in traindb
+  - the learned models (e.g. RSPN ensemble) can be thought of as an index to tables
