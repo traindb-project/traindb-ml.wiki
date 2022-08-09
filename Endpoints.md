@@ -1,18 +1,32 @@
 - **train(model, instance, targets, is_update, …)**
-  - matches the TABLE MODEL statement of TrainDB
-  - _model_: assume that it matches one of the model names resulting from CREATE MODEL
-  - _instance_: name of the learned model
-  - _targets_: learning data
+  - function
+    - initiates learning processes with given parameters
+    - model names match the one in TABLE MODEL statement of TrainDB
+  - parameters
+    - _model_: the model type name in CREATE MODEL (e.g. TableGAN, rspn)
+    - _instance_: name of the learned model (if omitted, use the same name as the model type) (e.g. tablegan_instacart)
+    - _data_: learning data
     - [option1] (schema, table, column)
       - e.g. (instacart, order_products, (product_id, add_to_cart_order))
     - [option2] sql statement
       - e.g. SELECT product_id FROM instacart.order_products
-  - _update_: learn the whole data from scratch if false, modify the model if true
+    - _update_: learn the whole data from scratch if false, modify the model if true
+  - returns: a URI of the learned model
 - **estimate(instance, type, target, filter, …)**
-  - instance: must match one of the instance names resulting from learn()
-  - _type_: one of the supported aggregation (e.g. COUNT, AVG, SUM, …)
-  - _target_: namespace(schema/table/columns) 
-  - _filter_: predicate
+  - function
+    - computes the approximated value of the aggregation operation in the given query
+  - parameters
+    - instance: a URI of the model instance to be used for AQP
+    - _sql_: SQL command (mostly SELECT)
+    - _type_: one of the supported aggregation (e.g. COUNT, AVG, SUM, …)
+    - _target_: namespace(schema/table/columns) 
+    - _filter_: predicate
+
+- check
+  - function: checks if the training has finished
+  - parameters
+    - uri: URI of the model instance to be learned
+  - returns: a Boolean value
 
 - **ASSUMPTION:** names in model instances == names in schema/table/column in traindb
   - the learned models (e.g. RSPN ensemble) can be thought of as an index to tables
