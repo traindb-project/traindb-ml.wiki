@@ -22,7 +22,7 @@
     - _target_: namespace(schema/table/columns) 
     - _filter_: predicate
 
-- check
+- **check**
   - function: checks if the training has finished
   - parameters
     - uri: URI of the model instance to be learned
